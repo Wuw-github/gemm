@@ -90,9 +90,9 @@ __global__ void cuda_sgemm(float* a_ptr, float* b_ptr, float* c_ptr, const int M
 
     for (int k = 0; k < BLOCK_SIZE_K; k++) {
         LOAD_FLOAT4(a_reg[0]) = LOAD_FLOAT4(a_shared[buffer_idx ^ 1][k][ty * THREAD_SIZE_Y])
-            LOAD_FLOAT4(a_reg[4]) = LOAD_FLOAT4(a_shared[buffer_idx ^ 1][k][ty * THREAD_SIZE_Y + 4])
-            LOAD_FLOAT4(b_reg[0]) = LOAD_FLOAT4(b_shared[buffer_idx ^ 1][k][tx * THREAD_SIZE_X])
-            LOAD_FLOAT4(b_reg[4]) = LOAD_FLOAT4(b_shared[buffer_idx ^ 1][k][tx * THREAD_SIZE_X + 4])
+        LOAD_FLOAT4(a_reg[4]) = LOAD_FLOAT4(a_shared[buffer_idx ^ 1][k][ty * THREAD_SIZE_Y + 4])
+        LOAD_FLOAT4(b_reg[0]) = LOAD_FLOAT4(b_shared[buffer_idx ^ 1][k][tx * THREAD_SIZE_X])
+        LOAD_FLOAT4(b_reg[4]) = LOAD_FLOAT4(b_shared[buffer_idx ^ 1][k][tx * THREAD_SIZE_X + 4])
 
         for (int i = 0; i < THREAD_SIZE_Y; i ++ ) {
             for (int j = 0; j < THREAD_SIZE_X; j++) {
